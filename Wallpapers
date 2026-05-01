@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Wonders & Beautiful Places</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .image-container img:hover {
+            transform: scale(1.05);
+        }
+
+        .info {
+            padding: 30px;
+            background: white;
+        }
+
+        .place-name {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .place-description {
+            font-size: 1em;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-random {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-random:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .image-container {
+                height: 300px;
+            }
+
+            .info {
+                padding: 20px;
+            }
+
+            .place-name {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 World Wonders & Beautiful Places</h1>
+            <p>Discover the most breathtaking destinations around the globe</p>
+        </header>
+
+        <div class="content">
+            <div class="image-container">
+                <img id="placeImage" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80" alt="Beautiful place">
+            </div>
+
+            <div class="info">
+                <div class="place-name" id="placeName">Mount Everest</div>
+                <div class="place-description" id="placeDescription">
+                    The highest mountain in the world, standing at 8,849 meters above sea level. Located in the Himalayas on the border between Nepal and Tibet.
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-next" onclick="getNextPlace()">Next Place →</button>
+                    <button class="btn-random" onclick="getRandomPlace()">🎲 Random</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const places = [
+            {
+                name: "Mount Everest",
+                description: "The highest mountain in the world, standing at 8,849 meters above sea level. Located in the Himalayas on the border between Nepal and Tibet.",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80"
+            },
+            {
+                name: "Taj Mahal",
+                description: "An ivory-white marble mausoleum built in 1632 in Agra, India. One of the most recognized monuments in the world and a UNESCO World Heritage Site.",
+                image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=900&q=80"
+            },
+            {
+                name: "Great Wall of China",
+                description: "A massive fortification spanning over 13,000 miles across northern China. Built over centuries to protect against invasions from the north.",
+                image: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=900&q=80"
+            },
+            {
+                name: "Machu Picchu",
+                description: "An ancient Incan citadel set high in the Andes Mountains of Peru. Built around the middle of the 15th century and considered one of the New Seven Wonders of the World.",
+                image: "https://images.unsplash.com/photo-1587595431973-160b0d0a8341?w=900&q=80"
+            },
+            {
+                name: "Colosseum",
+                description: "An iconic symbol of Imperial Rome located in Rome, Italy. This ancient amphitheater could hold up to 50,000 spectators and is one of the most recognizable structures in the world.",
+                image: "https://images.unsplash.com/photo-1552832860-cfcddc32c810?w=900&q=80"
+            },
+            {
+                name: "Statue of Liberty",
+                description: "A colossal copper statue located on Liberty Island in New York Harbor. Given as a gift from France to the United States and represents freedom and democracy.",
+                image: "https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=900&q=80"
+            },
+            {
+                name: "Northern Lights",
+                description: "A natural light display in the Earth's atmosphere, predominantly seen in high-latitude regions. Also known as Aurora Borealis, this breathtaking phenomenon dances across the Arctic skies.",
+                image: "https://images.unsplash.com/photo-1502933691298-84fc14542831?w=900&q=80"
+            },
+            {
+                name: "Grand Canyon",
+                description: "A massive canyon carved by the Colorado River in Arizona, USA. Spanning 277 miles long and revealing nearly 2 billion years of geological history.",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80"
+            },
+            {
+                name: "Victoria Falls",
+                description: "One of the largest and most spectacular waterfalls in the world, located on the border between Zambia and Zimbabwe. The local name 'Mosi-oa-Tunya' means 'The Smoke that Thunders'.",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80"
+            },
+            {
+                name: "Great Barrier Reef",
+                description: "The world's largest coral reef system stretching over 1,400 miles along the coast of Queensland, Australia. Home to an incredible diversity of marine life.",
+                image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=900&q=80"
+            }
+        ];
+
+        let currentIndex = 0;
+
+        function displayPlace(index) {
+            const place = places[index];
+            document.getElementById("placeImage").src = place.image;
+            document.getElementById("placeName").textContent = place.name;
+            document.getElementById("placeDescription").textContent = place.description;
+        }
+
+        function getNextPlace() {
+            currentIndex = (currentIndex + 1) % places.length;
+            displayPlace(currentIndex);
+        }
+
+        function getRandomPlace() {
+            currentIndex = Math.floor(Math.random() * places.length);
+            displayPlace(currentIndex);
+        }
+
+        // Display first place on load
+        displayPlace(currentIndex);
+    </script>
+</body>
+</html>
